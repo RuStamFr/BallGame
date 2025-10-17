@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Document</title>
+        <style>
+            #game { position: relative; margin: 10vh auto; border: 1px solid #333; box-shadow: 0 0 10px #333 }
+            #game > * { position: absolute; }
+        </style>
+    </head>
+    <body>
+        <script>
+            const game = {
+                id: 'game',
+                w: 800,
+                h: 600,
+                r: 0,
+                c: 'white',
+                x: null,
+                y: null,
+                dx: null,
+                dy: null,
+                create(tag) {
+                    tag.innerHTML += `<div id="${this.id}"></div>`
+                    this.show()
+                },
+                show() {
+                    this.elem = document.getElementById(this.id)
+                    this.elem.style.width = this.w + 'px'
+                    this.elem.style.height = this.h + 'px'
+                    this.elem.style.borderRadius = this.r + '%'
+                    this.elem.style.backgroundColor = this.c
+                    this.elem.style.left = this.x + 'px'
+                    this.elem.style.top = this.y + 'px'
+                },
+                over() {
+                    clearInterval(timer)
+                    alert ('FSO !')
+                }
+            }
+            const ball = {
+                id: 'ball',
+                w: 30,
+                h: 30,
+                r: 50,
+                c: 'red',
+                x: 0,
+                y: 0,
+                dx: 5,
+                dy: 5,
+                create(tag) {
+                    tag.innerHTML += `<div id="${this.id}"></div>`
+                    this.show()
+                },
+                show() {
+                    this.elem = document.getElementById(this.id)
+                    this.elem.style.width = this.w + 'px'
+                    this.elem.style.height = this.h + 'px'
+                    this.elem.style.borderRadius = this.r + '%'
+                    this.elem.style.backgroundColor = this.c
+                    this.elem.style.left = this.x + 'px'
+                    this.elem.style.top = this.y + 'px'
+                },
+                move() {
+                    if (this.x < 0 || this.x >= 770) this.dx *= -1
+                    if (this.y < 0) this.dy *= -1
+                    if (this.y >= 570) game.over()
+                    if (this.y >=  560 &&
+                        this.x >= bar.x - 15 && this.x <= bar.x + 135) this.dy *= -1
+                    this.x += this.dx
+                    this.y += this.dy
+                    this.show()
+                }
+            }
+            const bar = {
+                id: 'bar',
+                w: 150,
+                h: 10,
+                r: 0,
+                c: 'blue',
+                x: 0,
+                y: 590,
+                dx: 10,
+                dy: null,
+                create(tag) {
+                    tag.innerHTML += `<div id="${this.id}"></div>`
+                    this.show()
+                },
+                show() {
+                    this.elem = document.getElementById(this.id)
+                    this.elem.style.width = this.w + 'px'
+                    this.elem.style.height = this.h + 'px'
+                    this.elem.style.borderRadius = this.r + '%'
+                    this.elem.style.backgroundColor = this.c
+                    this.elem.style.left = this.x + 'px'
+                    this.elem.style.top = this.y + 'px'
+                },
+                move(e) {
+                    if (e.keyCode == 39 && this.x < 650) this.x += this.dx
+                    if (e.keyCode == 37 && this.x > 0) this.x -= this.dx
+                    this.show()
+                }
+            }
+
+            let timer = setInterval(() => ball.move(), 40)
+            document.onkeydown = (e) => bar.move(e)
+            
+            game.create(document.body)
+            ball.create(game.elem)
+            bar.create(game.elem)
+        </script>
+    </body>
+</html>
